@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bilal Valentine</title>
+<style>
+body {margin:0;background:black;color:#ff8ad6;font-family:Courier New,monospace;text-align:center;overflow:hidden}
+.hidden{display:none}
+#loading{position:fixed;width:100%;height:100%;display:flex;justify-content:center;align-items:center;font-size:22px}
+.box{border:3px solid #ff4fc3;padding:20px;margin:20px auto;width:85%;transition:0.3s}
+button{background:#ff4fc3;border:none;padding:12px 25px;margin:15px;font-size:16px;color:white;cursor:pointer}
+.heart{position:fixed;color:pink;animation:float 6s linear infinite}
+@keyframes float{from{transform:translateY(100vh)}to{transform:translateY(-10vh);opacity:0}}
+.pet{font-size:55px;cursor:pointer;margin:10px}
+.pet-name{font-size:14px;margin-top:-5px}
+#hug{background:#ff4fc3;padding:15px;display:inline-block;margin-top:20px;user-select:none}
+.glow{box-shadow:0 0 30px #ff4fc3}
+.wrap{animation:hug 1s}
+@keyframes hug{50%{background:#2b001f}}
+.wag{animation:wag 0.4s infinite alternate}
+@keyframes wag{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+.purr{animation:purr 0.5s infinite alternate}
+@keyframes purr{from{transform:scale(1)}to{transform:scale(1.1)}}
+</style>
+</head>
+<body>
+
+<div id="loading">Loading Puppy Eyes for Bilal...</div>
+
+<div id="game" class="hidden">
+<h1>BILAL: LONG DISTANCE MODE</h1>
+<div class="box" id="box">
+<button id="start">Start</button>
+</div>
+
+<div>
+<div class="pet" id="lucy">🐱</div>
+<div class="pet-name">Lucy</div>
+<div class="pet" id="cloo">🐶</div>
+<div class="pet-name">Cloo</div>
+</div>
+</div>
+
+<script>
+const lines=[
+"you’re so far but always on my mind",
+"congrats you’re the dumbest but I love you the mostest",
+"oop, where’s your waist????",
+"Happy Valentine’s habibi"
+];
+
+let stage=0;
+let lucyClicks=0;
+let hugTimer;
+
+const loading=document.getElementById("loading");
+const game=document.getElementById("game");
+const box=document.getElementById("box");
+const lucy=document.getElementById("lucy");
+const cloo=document.getElementById("cloo");
+
+setTimeout(()=>{
+loading.classList.add("hidden");
+game.classList.remove("hidden");
+},1500);
+
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.className="heart";
+heart.style.left=Math.random()*100+"vw";
+heart.innerHTML="💖";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},900);
+
+document.getElementById("start").addEventListener("click",next);
+
+function next(){
+if(stage<3){
+box.innerHTML=`<p>${lines[stage]}</p><button id="next">Next</button>`;
+stage++;
+document.getElementById("next").addEventListener("click",next);
+}else{
+box.innerHTML=`<h2>${lines[3]}</h2><div id="hug">Press & Hold for Hug</div>`;
+const hug=document.getElementById("hug");
+hug.addEventListener("mousedown",startHug);
+hug.addEventListener("mouseup",endHug);
+hug.addEventListener("mouseleave",endHug);
+hug.addEventListener("touchstart",startHug);
+hug.addEventListener("touchend",endHug);
+}
+}
+
+function startHug(){
+box.classList.add("glow");
+document.body.classList.add("wrap");
+cloo.classList.add("wag");
+hugTimer=setTimeout(()=>{
+box.innerHTML=`<h2>💖💖💖</h2><p>you’re so far but always on my mind</p>`;
+},1500);
+}
+
+function endHug(){
+clearTimeout(hugTimer);
+box.classList.remove("glow");
+document.body.classList.remove("wrap");
+cloo.classList.remove("wag");
+}
+
+lucy.addEventListener("click",()=>{
+lucyClicks++;
+lucy.classList.add("purr");
+setTimeout(()=>lucy.classList.remove("purr"),500);
+if(lucyClicks>=5){
+box.innerHTML=`<p>congrats you’re the dumbest but I love you the mostest</p>`;
+}
+});
+</script>
+
+</body>
+</html>
